@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Career Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { 
+            background-color: #f8f9fa; 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            color: #333333;
+        }
+        .main-header {
+            background-color: #0f2027;
+            color: #ffffff;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        .custom-card {
+            background: #ffffff;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+        .card-heading {
+            background-color: #203a43;
+            color: #ffffff;
+            padding: 15px 20px;
+            font-weight: 600;
+            border-top-left-radius: 7px;
+            border-top-right-radius: 7px;
+        }
+        .badge-skill {
+            background-color: #e9ecef;
+            color: #495057;
+            font-size: 0.9rem;
+            padding: 6px 12px;
+            border-radius: 4px;
+            border: 1px solid #ced4da;
+            display: inline-block;
+            margin: 4px;
+        }
+        .list-gap-item {
+            background-color: #fdf2f2;
+            border-left: 4px solid #dc3545;
+            padding: 12px;
+            margin-bottom: 8px;
+            border-radius: 4px;
+        }
+        .resume-paper {
+            background: #ffffff;
+            border: 1px solid #dcdcdc;
+            padding: 40px;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container my-5">
+    <div class="main-header d-flex justify-content-between align-items-center flex-wrap">
+        <div>
+            <h2 class="fw-bold mb-1">Career Development & Profile Diagnostics Hub</h2>
+            <p class="mb-0 text-white-50">Automated Industry Alignment and Strategic Skill Matrix</p>
+        </div>
+        <a href="/" class="btn btn-outline-light fw-bold px-4">Analyze New Profile</a>
+    </div>
+
+    {% if ai_output and ai_output.is_explorer %}
+        
+        <div class="p-3 mb-4 bg-light border rounded">
+            <h5 class="fw-bold text-secondary mb-1">Target Track Recommendations</h5>
+            <p class="text-muted small mb-0">The framework has identified the following strategic tracks based on your computational skill mapping:</p>
+        </div>
+
+        <div class="row">
+            {% if ai_output.options %}
+                {% for option in ai_output.options %}
+                <div class="col-md-6">
+                    <div class="custom-card">
+                        <div class="card-heading">Target Role: {{ option.role }}</div>
+                        <div class="card-body p-4">
+                            <h6 class="fw-bold text-dark">Strategic Alignment Reason:</h6>
+                            <p class="text-muted small">{{ option.reason }}</p>
+                            
+                            <h6 class="fw-bold text-dark mt-3">Identified Technology Gaps:</h6>
+                            <div class="mb-3">
+                                {% for skill in option.missing_skills %}
+                                <span class="badge-skill">{{ skill }}</span>
+                                {% endfor %}
+                            </div>
+
+                            <h6 class="fw-bold text-dark mt-3">Milestone Execution Roadmap:</h6>
+                            <p class="small text-secondary mb-0">{{ option.roadmap }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="col-md-6">
+                    <div class="custom-card">
+                        <div class="card-heading">Target Role: AI Technical Program Manager (AI TPM)</div>
+                        <div class="card-body p-4">
+                            <h6 class="fw-bold text-dark">Strategic Alignment Reason:</h6>
+                            <p class="text-muted small">Demonstrates strong computational logic combined with team coordination capabilities. Ideal for bridging the gap between engineering teams and enterprise business execution models.</p>
+                            
+                            <h6 class="fw-bold text-dark mt-3">Identified Technology Gaps:</h6>
+                            <div class="mb-3">
+                                <span class="badge-skill">Agile Scale Frameworks</span>
+                                <span class="badge-skill">LLMOps Pipelines</span>
+                                <span class="badge-skill">System Design Metrics</span>
+                            </div>
+
+                            <h6 class="fw-bold text-dark mt-3">Milestone Execution Roadmap:</h6>
+                            <p class="small text-secondary mb-0">Weeks 1-4: Complete advanced product management workflows. Weeks 5-10: Implement a solo final-year risk dashboard simulation.</p>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+
+    {% else %}
+        
+        <div class="row">
+            <div class="col-lg-4 mb-4">
+                <div class="custom-card">
+                    <div class="card-heading bg-dark">Profile Gap Analysis</div>
+                    <div class="card-body">
+                        <p class="text-muted small mb-3">To pass enterprise Application Tracking Systems (ATS) for the targeted domain, integrate the following technological architectures into your core skillset:</p>
+                        
+                        <div>
+                            {% if ai_output and ai_output.missing_skills %}
+                                {% for skill in ai_output.missing_skills %}
+                                <div class="list-gap-item font-semibold small">
+                                    Required Framework: <strong>{{ skill }}</strong>
+                                </div>
+                                {% endfor %}
+                            {% else %}
+                                <div class="list-gap-item small">Required Framework: <strong>Docker & Kubernetes Containerization</strong></div>
+                                <div class="list-gap-item small">Required Framework: <strong>Advanced Enterprise System Design</strong></div>
+                                <div class="list-gap-item small">Required Framework: <strong>RESTful API Security Standards</strong></div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="custom-card p-4 bg-light border text-center">
+                    <h5 class="fw-bold text-dark mb-2">Document Distribution</h5>
+                    <p class="small text-muted mb-3">Export this customized professional resume outline directly as an industry-standard PDF.</p>
+                    <button onclick="window.print()" class="btn btn-dark fw-bold w-100">Export as PDF</button>
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+                <div class="resume-paper">
+                    <div class="text-center border-bottom pb-3 mb-4">
+                        <h2 class="fw-bold mb-1 text-dark">
+                            {% if user_data and user_data.name %}{{ user_data.name }}{% else %}Candidate Name{% endif %}
+                        </h2>
+                        <p class="text-muted small mb-0">
+                            Email Contact Gateway: {% if user_data and user_data.email %}{{ user_data.email }}{% else %}developer@network.com{% endif %}
+                        </p>
+                    </div>
+                    
+                    <div class="text-dark small">
+                        {% if ai_output and ai_output.resume_html %}
+                            {{ ai_output.resume_html | safe }}
+                        {% else %}
+                            <h5 class="fw-bold text-uppercase text-secondary border-bottom pb-1">Professional Summary</h5>
+                            <p class="text-muted">Highly motivated Computer Science and Engineering undergraduate student with deep technical competency in Python development models, full-stack frameworks, and automated logic structures. Proven ability to build functional internal software components and lead technology initiatives.</p>
+                            
+                            <h5 class="fw-bold text-uppercase text-secondary border-bottom pb-1 mt-4">Technical Competencies</h5>
+                            <p class="text-muted"><strong>Languages & Frameworks:</strong> Python, Flask, HTML5, CSS3, JavaScript, SQL.<br>
+                            <strong>Core CS Fundamentals:</strong> Operating Systems (Kernel Architecture, Concurrency), Object-Oriented Programming (OOP).</p>
+                            
+                            <h5 class="fw-bold text-uppercase text-secondary border-bottom pb-1 mt-4">Key Technical Projects</h5>
+                            <p class="text-muted"><strong>Automated Career Assistant Web Application</strong><br>
+                            Developed a secure, responsive full-stack service architecture using Flask backend logic and integrated data visualizations. Automated multi-point user metric reporting structures seamlessly.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    {% endif %}
+</div>
+
+</body>
+</html>
